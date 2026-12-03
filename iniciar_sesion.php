@@ -69,13 +69,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <a class="nav-link" href="index.php">Inicio</a>
                 <a class="nav-link" href="carrito.php">Carrito</a>
                 <a class="nav-link active" href="iniciar_sesion.php">Cuenta</a>
+                <?php if (isset($_SESSION["id_usuario"])) { ?>
+
+    <?php
+    if (empty($_SESSION["token_salida"])) {
+        $_SESSION["token_salida"] = bin2hex(random_bytes(32));
+    }
+    ?>
+
+    <form action="cerrar_sesion.php" method="post" class="m-0">
+
+        <input type="hidden"
+               name="token"
+               value="<?php echo $_SESSION["token_salida"]; ?>">
+
+        <button type="submit"
+                class="nav-link border-0 bg-transparent">
+            Cerrar sesión
+        </button>
+
+    </form>
+
+<?php } ?>
             </div>
         </div>
     </nav>
 
     <main class="container py-5">
 
-        <h1>Inicia sesión 🐱</h1>
+        <h1>Inicia sesión </h1>
         <p class="lead">¡Qué gusto tenerte de vuelta en Dulce Michi!</p>
 
         <?php if ($mensaje != "") { ?>

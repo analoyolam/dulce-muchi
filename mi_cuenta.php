@@ -21,11 +21,51 @@ if (!isset($_SESSION["id_usuario"])) {
 </head>
 
 <body>
-    <nav class="navbar bg-primary" data-bs-theme="dark">
-        <div class="container">
-            <a class="navbar-brand" href="index.php">Dulce Michi</a>
+   <nav class="navbar bg-primary" data-bs-theme="dark">
+    <div class="container flex-wrap gap-2">
+
+        <a class="navbar-brand" href="index.php">
+            Dulce Michi
+        </a>
+
+        <div class="navbar-nav flex-row flex-wrap gap-3">
+
+            <a class="nav-link" href="index.php">Inicio</a>
+            <a class="nav-link" href="catalogo.php">Catálogo</a>
+            <a class="nav-link" href="carrito.php">Carrito</a>
+            <a class="nav-link active" href="mi_cuenta.php">Cuenta</a>
+
+            <?php if (($_SESSION["rol"] ?? "") == "admin") { ?>
+                <a class="nav-link" href="administracion.php">
+                    Administración
+                </a>
+            <?php } ?>
+
+            <?php
+            if (empty($_SESSION["token_salida"])) {
+                $_SESSION["token_salida"] = bin2hex(random_bytes(32));
+            }
+            ?>
+
+            <form action="cerrar_sesion.php"
+                  method="post"
+                  class="m-0">
+
+                <input type="hidden"
+                       name="token"
+                       value="<?php echo $_SESSION["token_salida"]; ?>">
+
+                <button type="submit"
+                        class="nav-link border-0 bg-transparent">
+                    Cerrar sesión
+                </button>
+
+            </form>
+
         </div>
-    </nav>
+
+    </div>
+</nav>
 
     <main class="container py-5">
         <h1>
